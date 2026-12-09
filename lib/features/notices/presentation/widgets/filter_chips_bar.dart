@@ -104,10 +104,10 @@ class _FilterPill extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: 48),
         child: Center(
           child: Material(
-            color: selected ? colorScheme.primary : colors.unreadSurface,
+            color: selected ? colorScheme.primary : Colors.transparent,
             shape: StadiumBorder(
               side: BorderSide(
-                color: selected ? colorScheme.primary : colors.readBorder,
+                color: selected ? colorScheme.primary : colors.unreadBorder,
               ),
             ),
             child: InkWell(

@@ -2,28 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:notice_101/core/theme/app_theme_extensions.dart';
 import 'package:notice_101/core/theme/app_typography.dart';
 
-/// Light and dark [ThemeData] definitions for Notice 101.
+/// Warm espresso & cream luxury [ThemeData] definitions for Notice 101.
 abstract final class AppTheme {
-  static const Color _seedPrimary = Color(0xFF0891B2);
-  static const Color _lightScaffoldBg = Color(0xFFF7FAFC);
-  static const Color _darkScaffoldBg = Color(0xFF0A141A);
+  static const Color _lightPrimary = Color(0xFF110E0C);
+  static const Color _darkPrimary = Color(0xFFE3C9B4);
 
   static ThemeData get light {
     const semantic = AppSemanticColors.light;
     final colorScheme =
         ColorScheme.fromSeed(
-          seedColor: _seedPrimary,
+          seedColor: const Color(0xFF6B4E3B),
           brightness: Brightness.light,
         ).copyWith(
-          primary: _seedPrimary,
-          onPrimary: Colors.white,
+          primary: _lightPrimary,
+          onPrimary: const Color(0xFFF7F3EE),
           primaryContainer: semantic.tint,
           onPrimaryContainer: semantic.ink,
           error: semantic.alert,
           onError: Colors.white,
           surface: semantic.unreadSurface,
           onSurface: semantic.ink,
-          surfaceContainerLowest: Colors.white,
+          surfaceContainerLowest: semantic.backdropTop,
           surfaceContainerLow: semantic.readSurface,
           outlineVariant: semantic.readBorder,
         );
@@ -37,10 +36,10 @@ abstract final class AppTheme {
       useMaterial3: true,
       brightness: Brightness.light,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: _lightScaffoldBg,
+      scaffoldBackgroundColor: semantic.backdropBottom,
       textTheme: textTheme,
       appBarTheme: AppBarTheme(
-        backgroundColor: _lightScaffoldBg,
+        backgroundColor: Colors.transparent,
         foregroundColor: semantic.ink,
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -50,11 +49,9 @@ abstract final class AppTheme {
         contentTextStyle: textTheme.bodyMedium?.copyWith(
           color: semantic.snackbarFg,
         ),
-        actionTextColor: _seedPrimary,
+        actionTextColor: const Color(0xFFE3C9B4),
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadii.standard.md),
-        ),
+        shape: const StadiumBorder(),
       ),
       extensions: const <ThemeExtension<dynamic>>[
         AppSpacing.standard,
@@ -68,18 +65,18 @@ abstract final class AppTheme {
     const semantic = AppSemanticColors.dark;
     final colorScheme =
         ColorScheme.fromSeed(
-          seedColor: _seedPrimary,
+          seedColor: const Color(0xFF8C664A),
           brightness: Brightness.dark,
         ).copyWith(
-          primary: semantic.unreadAccent,
-          onPrimary: const Color(0xFF062029),
+          primary: _darkPrimary,
+          onPrimary: const Color(0xFF140E0A),
           primaryContainer: semantic.tint,
           onPrimaryContainer: semantic.ink,
           error: semantic.alert,
           onError: const Color(0xFF2B0608),
           surface: semantic.unreadSurface,
           onSurface: semantic.ink,
-          surfaceContainerLowest: _darkScaffoldBg,
+          surfaceContainerLowest: semantic.backdropTop,
           surfaceContainerLow: semantic.readSurface,
           outlineVariant: semantic.readBorder,
         );
@@ -93,10 +90,10 @@ abstract final class AppTheme {
       useMaterial3: true,
       brightness: Brightness.dark,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: _darkScaffoldBg,
+      scaffoldBackgroundColor: semantic.backdropTop,
       textTheme: textTheme,
       appBarTheme: AppBarTheme(
-        backgroundColor: _darkScaffoldBg,
+        backgroundColor: Colors.transparent,
         foregroundColor: semantic.ink,
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -106,11 +103,9 @@ abstract final class AppTheme {
         contentTextStyle: textTheme.bodyMedium?.copyWith(
           color: semantic.snackbarFg,
         ),
-        actionTextColor: semantic.unreadAccent,
+        actionTextColor: const Color(0xFF6B4E3B),
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadii.standard.md),
-        ),
+        shape: const StadiumBorder(),
       ),
       extensions: const <ThemeExtension<dynamic>>[
         AppSpacing.standard,

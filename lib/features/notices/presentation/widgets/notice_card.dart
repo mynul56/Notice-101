@@ -86,9 +86,9 @@ class NoticeCard extends StatelessWidget {
             boxShadow: isUnread
                 ? <BoxShadow>[
                     BoxShadow(
-                      color: colorScheme.primary.withValues(alpha: 0.08),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
+                      color: Colors.black.withValues(alpha: 0.09),
+                      blurRadius: 24,
+                      offset: const Offset(0, 8),
                     ),
                   ]
                 : const <BoxShadow>[],

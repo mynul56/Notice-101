@@ -29,77 +29,115 @@ class NoticesScreen extends ConsumerWidget {
 
     final currentState = noticesAsync.asData?.value;
 
+    final colors = context.semanticColors;
+
     return Scaffold(
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+      body: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: <Color>[colors.backdropTop, colors.backdropBottom],
+          ),
+        ),
+        child: Stack(
           children: [
-            NoticesHeader(
-              unreadCount: currentState?.unreadCount ?? 0,
-              isMarkingAllRead: currentState?.isMarkingAllRead ?? false,
-              themeMode: themeMode,
-              onMarkAllRead: () => _handleMarkAllRead(context, ref),
-              onToggleLanguage: () => _handleToggleLanguage(context, ref),
-              onCycleThemeMode: () {
-                HapticFeedback.selectionClick();
-                ref.read(themeModeControllerProvider.notifier).cycleThemeMode();
-              },
-              onOpenDebugSheet: kDebugMode
-                  ? () => _showDebugSheet(context)
-                  : null,
+            Positioned(
+              top: -90,
+              right: -70,
+              child: IgnorePointer(
+                child: Container(
+                  width: 280,
+                  height: 280,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: RadialGradient(
+                      colors: <Color>[
+                        colors.backdropGlow.withValues(alpha: 0.28),
+                        colors.backdropGlow.withValues(alpha: 0),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
             ),
-            Expanded(
-              child: noticesAsync.when(
-                loading: () => const NoticeSkeletonList(),
-                error: (error, _) {
-                  final failure = error is NoticeFailure
-                      ? error
-                      : const NoticeFailure.unknown();
-                  return NoticeErrorState(
-                    failure: failure,
-                    onRetry: () {
+            SafeArea(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  NoticesHeader(
+                    unreadCount: currentState?.unreadCount ?? 0,
+                    isMarkingAllRead: currentState?.isMarkingAllRead ?? false,
+                    themeMode: themeMode,
+                    onMarkAllRead: () => _handleMarkAllRead(context, ref),
+                    onToggleLanguage: () => _handleToggleLanguage(context, ref),
+                    onCycleThemeMode: () {
                       HapticFeedback.selectionClick();
-                      ref.read(noticesControllerProvider.notifier).reload();
+                      ref
+                          .read(themeModeControllerProvider.notifier)
+                          .cycleThemeMode();
                     },
-                  );
-                },
-                data: (state) {
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      FilterChipsBar(
-                        activeFilter: state.filter,
-                        selectedCategory: state.selectedCategory,
-                        unreadCount: state.unreadCount,
-                        onFilterChanged: (filter) {
-                          HapticFeedback.selectionClick();
-                          ref
-                              .read(noticesControllerProvider.notifier)
-                              .setFilter(filter);
-                        },
-                        onCategoryChanged: (category) {
-                          HapticFeedback.selectionClick();
-                          ref
-                              .read(noticesControllerProvider.notifier)
-                              .setCategory(category);
-                        },
-                      ),
-                      Expanded(
-                        child: RefreshIndicator(
-                          onRefresh: () => ref
-                              .read(noticesControllerProvider.notifier)
-                              .refresh(),
-                          child: _buildListContent(
-                            context,
-                            ref,
-                            state,
-                            spacing,
-                          ),
-                        ),
-                      ),
-                    ],
-                  );
-                },
+                    onOpenDebugSheet: kDebugMode
+                        ? () => _showDebugSheet(context)
+                        : null,
+                  ),
+                  Expanded(
+                    child: noticesAsync.when(
+                      loading: () => const NoticeSkeletonList(),
+                      error: (error, _) {
+                        final failure = error is NoticeFailure
+                            ? error
+                            : const NoticeFailure.unknown();
+                        return NoticeErrorState(
+                          failure: failure,
+                          onRetry: () {
+                            HapticFeedback.selectionClick();
+                            ref
+                                .read(noticesControllerProvider.notifier)
+                                .reload();
+                          },
+                        );
+                      },
+                      data: (state) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            FilterChipsBar(
+                              activeFilter: state.filter,
+                              selectedCategory: state.selectedCategory,
+                              unreadCount: state.unreadCount,
+                              onFilterChanged: (filter) {
+                                HapticFeedback.selectionClick();
+                                ref
+                                    .read(noticesControllerProvider.notifier)
+                                    .setFilter(filter);
+                              },
+                              onCategoryChanged: (category) {
+                                HapticFeedback.selectionClick();
+                                ref
+                                    .read(noticesControllerProvider.notifier)
+                                    .setCategory(category);
+                              },
+                            ),
+                            Expanded(
+                              child: RefreshIndicator(
+                                onRefresh: () => ref
+                                    .read(noticesControllerProvider.notifier)
+                                    .refresh(),
+                                child: _buildListContent(
+                                  context,
+                                  ref,
+                                  state,
+                                  spacing,
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                      },
+                    ),
+                  ),
+                ],
               ),
             ),
           ],

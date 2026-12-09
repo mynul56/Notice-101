@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
-/// Spacing scale tokens exposed via [ThemeData.extensions].
+/// 8px-aligned spacing scale tokens exposed via [ThemeData.extensions].
 @immutable
 class AppSpacing extends ThemeExtension<AppSpacing> {
   const AppSpacing({
@@ -63,29 +63,44 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
   }
 }
 
-/// Border radius tokens exposed via [ThemeData.extensions].
+/// Luxury rounded corner tokens (28–36px on cards/sheets, full pill on buttons).
 @immutable
 class AppRadii extends ThemeExtension<AppRadii> {
   const AppRadii({
     required this.sm,
     required this.md,
     required this.lg,
+    required this.xl,
     required this.pill,
   });
 
   final double sm;
   final double md;
   final double lg;
+  final double xl;
   final double pill;
 
-  static const AppRadii standard = AppRadii(sm: 8, md: 12, lg: 16, pill: 999);
+  static const AppRadii standard = AppRadii(
+    sm: 14,
+    md: 22,
+    lg: 28,
+    xl: 36,
+    pill: 999,
+  );
 
   @override
-  AppRadii copyWith({double? sm, double? md, double? lg, double? pill}) {
+  AppRadii copyWith({
+    double? sm,
+    double? md,
+    double? lg,
+    double? xl,
+    double? pill,
+  }) {
     return AppRadii(
       sm: sm ?? this.sm,
       md: md ?? this.md,
       lg: lg ?? this.lg,
+      xl: xl ?? this.xl,
       pill: pill ?? this.pill,
     );
   }
@@ -97,15 +112,19 @@ class AppRadii extends ThemeExtension<AppRadii> {
       sm: lerpDouble(sm, other.sm, t) ?? sm,
       md: lerpDouble(md, other.md, t) ?? md,
       lg: lerpDouble(lg, other.lg, t) ?? lg,
+      xl: lerpDouble(xl, other.xl, t) ?? xl,
       pill: lerpDouble(pill, other.pill, t) ?? pill,
     );
   }
 }
 
-/// Semantic color tokens derived from the Notice 101 palette.
+/// Warm espresso, champagne, and cream semantic tokens for Notice 101.
 @immutable
 class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
   const AppSemanticColors({
+    required this.backdropTop,
+    required this.backdropBottom,
+    required this.backdropGlow,
     required this.tint,
     required this.ink,
     required this.alert,
@@ -126,6 +145,9 @@ class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
     required this.categoryFees,
   });
 
+  final Color backdropTop;
+  final Color backdropBottom;
+  final Color backdropGlow;
   final Color tint;
   final Color ink;
   final Color alert;
@@ -145,50 +167,61 @@ class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
   final Color categoryEvents;
   final Color categoryFees;
 
+  /// Light mode: warm cream bottom-sheet aesthetic (#FFFFFF -> #F6F1EB).
   static const AppSemanticColors light = AppSemanticColors(
-    tint: Color(0xFFE6F6FA),
-    ink: Color(0xFF0F2530),
+    backdropTop: Color(0xFFFFFFFF),
+    backdropBottom: Color(0xFFF3ECE4),
+    backdropGlow: Color(0xFFD9C3AF),
+    tint: Color(0xFFECE5DC),
+    ink: Color(0xFF1B1512),
     alert: Color(0xFFE5484D),
     unreadSurface: Color(0xFFFFFFFF),
-    readSurface: Color(0xFFF4F8FA),
-    unreadBorder: Color(0xFFB5E3EE),
-    readBorder: Color(0xFFDDE7EC),
-    unreadAccent: Color(0xFF0891B2),
-    readInk: Color(0xFF4F6672),
-    skeletonBase: Color(0xFFE1ECF0),
-    skeletonHighlight: Color(0xFFF3F9FB),
-    snackbarBg: Color(0xFF0F2530),
-    snackbarFg: Color(0xFFFFFFFF),
-    categoryClasses: Color(0xFF0891B2),
-    categoryExams: Color(0xFFD97706),
-    categoryGeneral: Color(0xFF475569),
-    categoryEvents: Color(0xFF7C3AED),
-    categoryFees: Color(0xFF059669),
+    readSurface: Color(0xFFEDE6DE),
+    unreadBorder: Color(0x141B1512),
+    readBorder: Color(0x0D1B1512),
+    unreadAccent: Color(0xFF110E0C),
+    readInk: Color(0xFF7D736B),
+    skeletonBase: Color(0xFFE6DDD3),
+    skeletonHighlight: Color(0xFFF8F4EF),
+    snackbarBg: Color(0xFF140F0C),
+    snackbarFg: Color(0xFFF7F3EE),
+    categoryClasses: Color(0xFF6B4E3B),
+    categoryExams: Color(0xFFB4692B),
+    categoryGeneral: Color(0xFF5D534B),
+    categoryEvents: Color(0xFF7D5A4F),
+    categoryFees: Color(0xFF4F6B58),
   );
 
+  /// Dark mode: deep espresso glassmorphism (#120C08 -> #1E150F).
   static const AppSemanticColors dark = AppSemanticColors(
-    tint: Color(0xFF10333E),
-    ink: Color(0xFFEBF5F8),
-    alert: Color(0xFFFF6B6F),
-    unreadSurface: Color(0xFF132630),
-    readSurface: Color(0xFF0E1B22),
-    unreadBorder: Color(0xFF1D5869),
-    readBorder: Color(0xFF1B2E38),
-    unreadAccent: Color(0xFF38BDF8),
-    readInk: Color(0xFF91AAB6),
-    skeletonBase: Color(0xFF182C36),
-    skeletonHighlight: Color(0xFF233D4A),
-    snackbarBg: Color(0xFF1E3744),
-    snackbarFg: Color(0xFFF1F8FA),
-    categoryClasses: Color(0xFF38BDF8),
-    categoryExams: Color(0xFFFBBF24),
-    categoryGeneral: Color(0xFF94A3B8),
-    categoryEvents: Color(0xFFA78BFA),
-    categoryFees: Color(0xFF34D399),
+    backdropTop: Color(0xFF120C08),
+    backdropBottom: Color(0xFF1E150F),
+    backdropGlow: Color(0xFF8C664A),
+    tint: Color(0x24FFFFFF),
+    ink: Color(0xFFF7F3EE),
+    alert: Color(0xFFFF7A7E),
+    unreadSurface: Color(0x268B7664),
+    readSurface: Color(0x12FFFFFF),
+    unreadBorder: Color(0x26FFFFFF),
+    readBorder: Color(0x14FFFFFF),
+    unreadAccent: Color(0xFFE3C9B4),
+    readInk: Color(0xFFA89A8E),
+    skeletonBase: Color(0xFF281C14),
+    skeletonHighlight: Color(0xFF3A2A1F),
+    snackbarBg: Color(0xFFF7F3EE),
+    snackbarFg: Color(0xFF140F0C),
+    categoryClasses: Color(0xFFE3C9B4),
+    categoryExams: Color(0xFFE8B07D),
+    categoryGeneral: Color(0xFFC2B5A9),
+    categoryEvents: Color(0xFFD9B2A8),
+    categoryFees: Color(0xFFA9C9B3),
   );
 
   @override
   AppSemanticColors copyWith({
+    Color? backdropTop,
+    Color? backdropBottom,
+    Color? backdropGlow,
     Color? tint,
     Color? ink,
     Color? alert,
@@ -209,6 +242,9 @@ class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
     Color? categoryFees,
   }) {
     return AppSemanticColors(
+      backdropTop: backdropTop ?? this.backdropTop,
+      backdropBottom: backdropBottom ?? this.backdropBottom,
+      backdropGlow: backdropGlow ?? this.backdropGlow,
       tint: tint ?? this.tint,
       ink: ink ?? this.ink,
       alert: alert ?? this.alert,
@@ -234,6 +270,11 @@ class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
   AppSemanticColors lerp(ThemeExtension<AppSemanticColors>? other, double t) {
     if (other is! AppSemanticColors) return this;
     return AppSemanticColors(
+      backdropTop: Color.lerp(backdropTop, other.backdropTop, t) ?? backdropTop,
+      backdropBottom:
+          Color.lerp(backdropBottom, other.backdropBottom, t) ?? backdropBottom,
+      backdropGlow:
+          Color.lerp(backdropGlow, other.backdropGlow, t) ?? backdropGlow,
       tint: Color.lerp(tint, other.tint, t) ?? tint,
       ink: Color.lerp(ink, other.ink, t) ?? ink,
       alert: Color.lerp(alert, other.alert, t) ?? alert,

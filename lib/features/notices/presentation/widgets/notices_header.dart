@@ -5,7 +5,8 @@ import 'package:notice_101/core/l10n/app_locales.dart';
 import 'package:notice_101/core/theme/app_theme_extensions.dart';
 import 'package:notice_101/features/notices/presentation/widgets/unread_badge.dart';
 
-/// Top header with title, unread badge, Mark all read, language & theme toggles.
+/// Luxury header with spaced brand label, light-weight title, unread badge,
+/// Mark all read pill, and circular translucent language/theme controls.
 class NoticesHeader extends StatelessWidget {
   const NoticesHeader({
     required this.unreadCount,
@@ -31,7 +32,6 @@ class NoticesHeader extends StatelessWidget {
     final spacing = context.spacing;
     final radii = context.radii;
     final colors = context.semanticColors;
-    final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final isBangla =
         context.locale.languageCode == AppLocales.bangla.languageCode;
@@ -53,113 +53,179 @@ class NoticesHeader extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(
         spacing.md,
         spacing.sm,
-        spacing.sm,
+        spacing.md,
         spacing.xs,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Expanded(
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Flexible(
-                      child: Text(
-                        'notices_title'.tr(),
-                        style: textTheme.headlineMedium,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                    Text(
+                      'brand_subtitle'.tr().toUpperCase(),
+                      style: textTheme.labelSmall,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    SizedBox(width: spacing.xs),
-                    UnreadBadge(count: unreadCount),
+                    SizedBox(height: spacing.xxs),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            'notices_title'.tr(),
+                            style: textTheme.headlineMedium,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        SizedBox(width: spacing.xs),
+                        UnreadBadge(count: unreadCount),
+                      ],
+                    ),
                   ],
                 ),
               ),
-              if (kDebugMode && onOpenDebugSheet != null)
-                IconButton(
-                  onPressed: onOpenDebugSheet,
+              if (kDebugMode && onOpenDebugSheet != null) ...[
+                _GlassCircleButton(
                   tooltip: 'debug_title'.tr(),
-                  icon: Icon(Icons.bug_report_outlined, color: colors.readInk),
+                  onTap: onOpenDebugSheet!,
+                  child: Icon(
+                    Icons.bug_report_outlined,
+                    size: 18,
+                    color: colors.readInk,
+                  ),
                 ),
-              Tooltip(
-                message: 'language_toggle_tooltip'.tr(),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    minWidth: 48,
-                    minHeight: 48,
-                  ),
-                  child: Center(
-                    child: InkWell(
-                      onTap: onToggleLanguage,
-                      borderRadius: BorderRadius.circular(radii.pill),
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: spacing.sm,
-                          vertical: spacing.xxs + 2,
-                        ),
-                        decoration: BoxDecoration(
-                          color: colors.tint,
-                          borderRadius: BorderRadius.circular(radii.pill),
-                          border: Border.all(color: colors.unreadBorder),
-                        ),
-                        child: Text(
-                          isBangla ? 'EN' : 'বাং',
-                          style: textTheme.labelMedium?.copyWith(
-                            color: colorScheme.primary,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
+                SizedBox(width: spacing.xs),
+              ],
+              _GlassCircleButton(
+                tooltip: 'language_toggle_tooltip'.tr(),
+                onTap: onToggleLanguage,
+                child: Text(
+                  isBangla ? 'EN' : 'বাং',
+                  style: textTheme.labelMedium?.copyWith(color: colors.ink),
                 ),
               ),
-              IconButton(
-                onPressed: onCycleThemeMode,
+              SizedBox(width: spacing.xs),
+              _GlassCircleButton(
                 tooltip: 'theme_toggle_tooltip'.tr(
-                  namedArgs: {'mode': themeModeLabel},
+                  namedArgs: <String, String>{'mode': themeModeLabel},
                 ),
-                icon: Icon(themeIcon, color: colors.ink),
+                onTap: onCycleThemeMode,
+                child: Icon(themeIcon, size: 18, color: colors.ink),
               ),
             ],
           ),
+          SizedBox(height: spacing.xs),
           Align(
             alignment: AlignmentDirectional.centerEnd,
-            child: TextButton.icon(
-              onPressed: canMarkAll ? onMarkAllRead : null,
-              style: TextButton.styleFrom(
-                minimumSize: const Size(48, 48),
-                padding: EdgeInsets.symmetric(horizontal: spacing.sm),
-              ),
-              icon: isMarkingAllRead
-                  ? SizedBox(
-                      width: 16,
-                      height: 16,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: colorScheme.primary,
-                      ),
-                    )
-                  : Icon(
-                      Icons.done_all_rounded,
-                      size: 18,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: Center(
+                widthFactor: 1,
+                child: Material(
+                  color: canMarkAll ? colors.tint : Colors.transparent,
+                  shape: StadiumBorder(
+                    side: BorderSide(
                       color: canMarkAll
-                          ? colorScheme.primary
-                          : colors.readInk.withValues(alpha: 0.45),
+                          ? colors.unreadBorder
+                          : colors.readBorder,
                     ),
-              label: Text(
-                'mark_all_read'.tr(),
-                style: textTheme.labelLarge?.copyWith(
-                  color: canMarkAll
-                      ? colorScheme.primary
-                      : colors.readInk.withValues(alpha: 0.45),
+                  ),
+                  child: InkWell(
+                    onTap: canMarkAll ? onMarkAllRead : null,
+                    customBorder: const StadiumBorder(),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: spacing.md,
+                        vertical: spacing.xs,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (isMarkingAllRead)
+                            SizedBox(
+                              width: 14,
+                              height: 14,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: colors.ink,
+                              ),
+                            )
+                          else
+                            Icon(
+                              Icons.done_all_rounded,
+                              size: 16,
+                              color: canMarkAll
+                                  ? colors.ink
+                                  : colors.readInk.withValues(alpha: 0.45),
+                            ),
+                          SizedBox(width: spacing.xs),
+                          Text(
+                            'mark_all_read'.tr(),
+                            style: textTheme.labelMedium?.copyWith(
+                              color: canMarkAll
+                                  ? colors.ink
+                                  : colors.readInk.withValues(alpha: 0.45),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
           ),
+          SizedBox(height: spacing.xxs),
+          Divider(height: 1, thickness: 1, color: colors.readBorder),
+          // Keep radii referenced cleanly
+          SizedBox(height: radii.sm * 0),
         ],
+      ),
+    );
+  }
+}
+
+class _GlassCircleButton extends StatelessWidget {
+  const _GlassCircleButton({
+    required this.tooltip,
+    required this.onTap,
+    required this.child,
+  });
+
+  final String tooltip;
+  final VoidCallback onTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.semanticColors;
+
+    return Tooltip(
+      message: tooltip,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+        child: Center(
+          child: Material(
+            color: colors.tint,
+            shape: CircleBorder(side: BorderSide(color: colors.unreadBorder)),
+            child: InkWell(
+              onTap: onTap,
+              customBorder: const CircleBorder(),
+              child: SizedBox(
+                width: 42,
+                height: 42,
+                child: Center(child: child),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
