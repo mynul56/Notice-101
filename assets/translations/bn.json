@@ -47,5 +47,11 @@
   "debug_fail_next_save": "পরবর্তী সেভ একবার ব্যর্থ করুন",
   "debug_empty_response": "পরবর্তী লোডে খালি তালিকা দিন",
   "debug_reset_read_state": "সবগুলো অপঠিত করুন",
-  "debug_armed": "সক্রিয়"
+  "debug_armed": "সক্রিয়",
+  "onboarding_slide1_title": "১২টি নোটিশ।\nকোনো আপডেট মিস হবে না।",
+  "onboarding_slide2_title": "ট্যাপ করলেই বিস্তারিত।\nতাৎক্ষণিক পঠিত চিহ্ন।",
+  "onboarding_slide3_title": "ক্লাস, পরীক্ষা ও ফি\nসব এক শান্ত ফিডে।",
+  "onboarding_slide4_title": "ইংরেজি ও বাংলা।\nডার্ক ও লাইট মোড।",
+  "onboarding_skip": "সরাসরি নোটিশে যান",
+  "onboarding_get_started": "শুরু করুন"
 }

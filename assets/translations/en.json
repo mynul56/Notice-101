@@ -47,5 +47,11 @@
   "debug_fail_next_save": "Fail next save once",
   "debug_empty_response": "Return empty list once",
   "debug_reset_read_state": "Reset all to unread",
-  "debug_armed": "Armed"
+  "debug_armed": "Armed",
+  "onboarding_slide1_title": "12 NOTICES.\nZERO MISSED UPDATES.",
+  "onboarding_slide2_title": "TAP TO EXPAND IN PLACE.\nMARKED READ AT ONCE.",
+  "onboarding_slide3_title": "CLASSES, EXAMS & FEES\nIN ONE CALM FEED.",
+  "onboarding_slide4_title": "ENGLISH & বাংলা.\nDARK & LIGHT READY.",
+  "onboarding_skip": "Skip to notices",
+  "onboarding_get_started": "Get started"
 }
