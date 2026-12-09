@@ -94,7 +94,6 @@ class _SplashScreenState extends State<SplashScreen>
             return Stack(
               alignment: Alignment.center,
               children: [
-                // Subtle soft cyan halo on white background.
                 Positioned.fill(
                   child: IgnorePointer(
                     child: DecoratedBox(
@@ -111,8 +110,6 @@ class _SplashScreenState extends State<SplashScreen>
                     ),
                   ),
                 ),
-
-                // Centered icon badge + unclipped Notice 101 wordmark.
                 Center(
                   child: Opacity(
                     opacity: (1.0 - riseT * 1.45).clamp(0.0, 1.0),
@@ -191,8 +188,6 @@ class _SplashScreenState extends State<SplashScreen>
                     ),
                   ),
                 ),
-
-                // Upward pill-curtain wipe into NoticesScreen.
                 if (wipe > 0.005)
                   Positioned(
                     bottom: pillBottom,

@@ -43,7 +43,6 @@ dependencies:
   easy_localization: ^3.0.8
   shared_preferences: ^2.5.6
   connectivity_plus: ^7.3.2
-  google_fonts: ^8.2.1
   url_launcher: ^6.3.3
   shimmer: ^4.0.0
 
@@ -82,9 +81,6 @@ flutter:
     - family: Outfit
       fonts:
         - asset: assets/fonts/Outfit.ttf
-    - family: PlusJakartaSans
-      fonts:
-        - asset: assets/fonts/PlusJakartaSans.ttf
     - family: NotoSansBengali
       fonts:
         - asset: assets/fonts/NotoSansBengali.ttf

@@ -61,13 +61,6 @@ void main() {
         ..addFont(Future<ByteData>.value(ByteData.sublistView(bytes)));
       await loader.load();
     }
-    final jakartaFile = File('assets/fonts/PlusJakartaSans.ttf');
-    if (jakartaFile.existsSync()) {
-      final bytes = jakartaFile.readAsBytesSync();
-      final loader = FontLoader('PlusJakartaSans')
-        ..addFont(Future<ByteData>.value(ByteData.sublistView(bytes)));
-      await loader.load();
-    }
     final robotoRegular = File(
       r'C:\src\flutter\bin\cache\artifacts\material_fonts\roboto-regular.ttf',
     );

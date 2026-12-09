@@ -1,6 +1,6 @@
 import 'package:go_router/go_router.dart';
+import 'package:notice_101/core/widgets/splash_screen.dart';
 import 'package:notice_101/features/notices/presentation/screens/notices_screen.dart';
-import 'package:notice_101/features/onboarding/presentation/screens/splash_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'app_router.g.dart';

@@ -4,10 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:notice_101/app.dart';
 import 'package:notice_101/core/storage/preferences_service.dart';
+import 'package:notice_101/core/widgets/splash_screen.dart';
 import 'package:notice_101/features/notices/domain/entities/notice.dart';
 import 'package:notice_101/features/notices/domain/repositories/notice_repository.dart';
 import 'package:notice_101/features/notices/presentation/screens/notices_screen.dart';
-import 'package:notice_101/features/onboarding/presentation/screens/splash_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _EmptyRepo implements NoticeRepository {
@@ -56,7 +56,6 @@ void main() {
     await tester.pump();
     expect(find.byType(SplashScreen), findsOneWidget);
 
-    // Advance past the 2200ms splash + upward wipe animation.
     await tester.pump(const Duration(milliseconds: 2300));
     await tester.pumpAndSettle();
     expect(find.byType(NoticesScreen), findsOneWidget);
