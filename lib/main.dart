@@ -3,7 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:notice_101/app.dart';
 import 'package:notice_101/core/l10n/app_locales.dart';
+import 'package:notice_101/core/network/connectivity_service.dart';
+import 'package:notice_101/core/network/dio_provider.dart';
 import 'package:notice_101/core/storage/preferences_service.dart';
+import 'package:notice_101/features/notices/data/datasources/local_read_state_store.dart';
+import 'package:notice_101/features/notices/data/repositories/notice_repository_impl.dart';
+import 'package:notice_101/features/notices/domain/repositories/notice_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> main() async {
@@ -24,7 +29,17 @@ Future<void> main() async {
       fallbackLocale: AppLocales.english,
       startLocale: startLocale,
       child: ProviderScope(
-        overrides: [preferencesServiceProvider.overrideWithValue(prefsService)],
+        overrides: [
+          preferencesServiceProvider.overrideWithValue(prefsService),
+          noticeRepositoryProvider.overrideWith(
+            (ref) => NoticeRepositoryImpl(
+              dio: ref.watch(dioProvider),
+              localStore: ref.watch(localReadStateStoreProvider),
+              connectivity: ref.watch(connectivityServiceProvider),
+              mockAdapter: ref.watch(mockNoticesAdapterProvider),
+            ),
+          ),
+        ],
         child: const Notice101App(),
       ),
     ),

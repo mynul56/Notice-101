@@ -1,15 +1,11 @@
 import 'package:dio/dio.dart';
 import 'package:notice_101/core/network/connectivity_service.dart';
-import 'package:notice_101/core/network/dio_provider.dart';
 import 'package:notice_101/features/notices/data/datasources/local_read_state_store.dart';
 import 'package:notice_101/features/notices/data/datasources/mock_notices_adapter.dart';
 import 'package:notice_101/features/notices/data/dto/notice_dto.dart';
 import 'package:notice_101/features/notices/domain/entities/notice.dart';
 import 'package:notice_101/features/notices/domain/failures/notice_failure.dart';
 import 'package:notice_101/features/notices/domain/repositories/notice_repository.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
-
-part 'notice_repository_impl.g.dart';
 
 class NoticeRepositoryImpl implements NoticeRepository {
   NoticeRepositoryImpl({
@@ -129,14 +125,4 @@ class NoticeRepositoryImpl implements NoticeRepository {
     await _localStore.clearAll();
     _mockAdapter?.resetMemory();
   }
-}
-
-@Riverpod(keepAlive: true)
-NoticeRepository noticeRepository(Ref ref) {
-  return NoticeRepositoryImpl(
-    dio: ref.watch(dioProvider),
-    localStore: ref.watch(localReadStateStoreProvider),
-    connectivity: ref.watch(connectivityServiceProvider),
-    mockAdapter: ref.watch(mockNoticesAdapterProvider),
-  );
 }

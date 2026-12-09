@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'notice_repository_impl.dart';
+part of 'notice_repository.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -53,4 +53,4 @@ final class NoticeRepositoryProvider
   }
 }
 
-String _$noticeRepositoryHash() => r'1dcef3a1f9aca21eef81bd25fe044893befa5024';
+String _$noticeRepositoryHash() => r'daa57582e933173a266e2bf0fff671a309314907';

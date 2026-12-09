@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:notice_101/features/notices/presentation/screens/notices_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'app_router.g.dart';
@@ -17,8 +17,7 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: AppRoutes.notices,
         name: 'notices',
-        builder: (context, state) =>
-            const Scaffold(body: Center(child: Text('Notice 101'))),
+        builder: (context, state) => const NoticesScreen(),
       ),
     ],
   );
