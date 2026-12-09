@@ -7,7 +7,6 @@ import 'package:notice_101/core/storage/preferences_service.dart';
 import 'package:notice_101/features/notices/domain/entities/notice.dart';
 import 'package:notice_101/features/notices/domain/repositories/notice_repository.dart';
 import 'package:notice_101/features/notices/presentation/screens/notices_screen.dart';
-import 'package:notice_101/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:notice_101/features/onboarding/presentation/screens/splash_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -30,7 +29,7 @@ class _EmptyRepo implements NoticeRepository {
 }
 
 void main() {
-  testWidgets('splash transitions via upward wipe to onboarding and notices', (
+  testWidgets('splash transitions via upward wipe directly to notices', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
@@ -57,13 +56,8 @@ void main() {
     await tester.pump();
     expect(find.byType(SplashScreen), findsOneWidget);
 
-    // Advance past the 2100ms splash + wipe animation.
+    // Advance past the 2100ms splash + upward wipe animation.
     await tester.pump(const Duration(milliseconds: 2200));
-    await tester.pump(const Duration(milliseconds: 300));
-    expect(find.byType(OnboardingScreen), findsOneWidget);
-
-    // Tap "Get started" pill CTA to navigate to NoticesScreen.
-    await tester.tap(find.text('Get started'));
     await tester.pumpAndSettle();
     expect(find.byType(NoticesScreen), findsOneWidget);
   });

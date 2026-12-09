@@ -42,9 +42,9 @@ void main() {
     final cupertinoBytes = await rootBundle.load(
       'packages/cupertino_icons/assets/CupertinoIcons.ttf',
     );
-    final cupertinoLoader =
-        FontLoader('packages/cupertino_icons/CupertinoIcons')
-          ..addFont(Future<ByteData>.value(cupertinoBytes));
+    final cupertinoLoader = FontLoader(
+      'packages/cupertino_icons/CupertinoIcons',
+    )..addFont(Future<ByteData>.value(cupertinoBytes));
     await cupertinoLoader.load();
 
     final notoFile = File('assets/fonts/NotoSansBengali.ttf');

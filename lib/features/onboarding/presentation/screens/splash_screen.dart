@@ -40,7 +40,7 @@ class _SplashScreenState extends State<SplashScreen>
 
     _controller.addStatusListener((status) {
       if (status == AnimationStatus.completed && mounted) {
-        context.go(AppRoutes.onboarding);
+        context.go(AppRoutes.notices);
       }
     });
 
