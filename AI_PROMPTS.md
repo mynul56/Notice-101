@@ -62,9 +62,3 @@ Every prompt used during the development of **Notice 101**, in chronological ord
 
 ## Prompt 17 — Push to GitHub Remote
 > *(Provided GitHub repository remote instructions for `https://github.com/mynul56/Notice-101.git`)*
-
-## Prompt 18 — Restore Submission Screenshots
-> want them again cause i have to submit the screenshots too *(with `screenshots/` file list)*
-
-## Prompt 19 — Complete AI Prompts Log
-> @AI_PROMPTS.md complete it
