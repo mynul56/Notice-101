@@ -54,6 +54,13 @@ void main() {
         ..addFont(Future<ByteData>.value(ByteData.sublistView(bytes)));
       await loader.load();
     }
+    final outfitFile = File('assets/fonts/Outfit.ttf');
+    if (outfitFile.existsSync()) {
+      final bytes = outfitFile.readAsBytesSync();
+      final loader = FontLoader('Outfit')
+        ..addFont(Future<ByteData>.value(ByteData.sublistView(bytes)));
+      await loader.load();
+    }
     final jakartaFile = File('assets/fonts/PlusJakartaSans.ttf');
     if (jakartaFile.existsSync()) {
       final bytes = jakartaFile.readAsBytesSync();

@@ -79,6 +79,9 @@ flutter:
     - assets/mock/
 
   fonts:
+    - family: Outfit
+      fonts:
+        - asset: assets/fonts/Outfit.ttf
     - family: PlusJakartaSans
       fonts:
         - asset: assets/fonts/PlusJakartaSans.ttf

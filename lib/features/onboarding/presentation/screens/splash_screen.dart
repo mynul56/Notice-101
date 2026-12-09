@@ -165,7 +165,7 @@ class _SplashScreenState extends State<SplashScreen>
                                 Text(
                                   'Notice 101',
                                   style: TextStyle(
-                                    fontFamily: 'PlusJakartaSans',
+                                    fontFamily: 'Outfit',
                                     fontSize: 28,
                                     fontWeight: FontWeight.w600,
                                     letterSpacing: -0.6,
@@ -176,7 +176,7 @@ class _SplashScreenState extends State<SplashScreen>
                                 Text(
                                   'STUDENT NOTICE BOARD',
                                   style: TextStyle(
-                                    fontFamily: 'PlusJakartaSans',
+                                    fontFamily: 'Outfit',
                                     fontSize: 10,
                                     fontWeight: FontWeight.w600,
                                     letterSpacing: 2.6,

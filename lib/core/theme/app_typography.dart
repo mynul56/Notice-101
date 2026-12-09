@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-/// Builds a [TextTheme] using bundled Plus Jakarta Sans with Noto Sans Bengali
-/// fallback so Latin geometry is crisp and Bangla glyphs are never clipped.
+/// Builds a [TextTheme] using bundled Outfit (geometric Pinterest-trend UI font)
+/// with Noto Sans Bengali fallback so Bangla glyphs are never clipped.
 TextTheme buildAppTextTheme({
   required Color primaryColor,
   required Color secondaryColor,
 }) {
-  const fontFamily = 'PlusJakartaSans';
+  const fontFamily = 'Outfit';
   const fallback = <String>['NotoSansBengali'];
 
   return TextTheme(
