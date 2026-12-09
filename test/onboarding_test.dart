@@ -57,8 +57,8 @@ void main() {
     await tester.pump();
     expect(find.byType(SplashScreen), findsOneWidget);
 
-    // Advance past the 1900ms splash + wipe animation.
-    await tester.pump(const Duration(milliseconds: 2000));
+    // Advance past the 2100ms splash + wipe animation.
+    await tester.pump(const Duration(milliseconds: 2200));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(OnboardingScreen), findsOneWidget);
 
