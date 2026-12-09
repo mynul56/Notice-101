@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:notice_101/core/l10n/app_locales.dart';
@@ -38,9 +39,9 @@ class NoticesHeader extends StatelessWidget {
     final canMarkAll = unreadCount > 0 && !isMarkingAllRead;
 
     final themeIcon = switch (themeMode) {
-      ThemeMode.system => Icons.brightness_auto_rounded,
-      ThemeMode.light => Icons.light_mode_rounded,
-      ThemeMode.dark => Icons.dark_mode_rounded,
+      ThemeMode.system => CupertinoIcons.circle_lefthalf_fill,
+      ThemeMode.light => CupertinoIcons.sun_max_fill,
+      ThemeMode.dark => CupertinoIcons.moon_stars_fill,
     };
 
     final themeModeLabel = switch (themeMode) {
@@ -96,7 +97,7 @@ class NoticesHeader extends StatelessWidget {
                   tooltip: 'debug_title'.tr(),
                   onTap: onOpenDebugSheet!,
                   child: Icon(
-                    Icons.bug_report_outlined,
+                    CupertinoIcons.wrench_fill,
                     size: 18,
                     color: colors.readInk,
                   ),
@@ -159,7 +160,7 @@ class NoticesHeader extends StatelessWidget {
                             )
                           else
                             Icon(
-                              Icons.done_all_rounded,
+                              CupertinoIcons.checkmark_alt_circle_fill,
                               size: 16,
                               color: canMarkAll
                                   ? colors.ink

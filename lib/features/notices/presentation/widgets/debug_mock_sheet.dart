@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:notice_101/core/network/dio_provider.dart';
@@ -100,7 +101,7 @@ class _DebugMockSheetState extends ConsumerState<DebugMockSheet> {
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size(48, 48),
                 ),
-                icon: const Icon(Icons.restart_alt_rounded),
+                icon: const Icon(CupertinoIcons.arrow_counterclockwise),
                 label: Text('debug_reset_read_state'.tr()),
               ),
             ),

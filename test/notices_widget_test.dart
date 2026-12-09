@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -102,6 +103,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('0'), findsOneWidget);
-    expect(find.byIcon(Icons.open_in_new_rounded), findsOneWidget);
+    expect(
+      find.byIcon(CupertinoIcons.arrow_up_right_square_fill),
+      findsOneWidget,
+    );
   });
 }

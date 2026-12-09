@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:notice_101/core/router/app_router.dart';
@@ -55,8 +56,8 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
-    const splashAccent = Color(0xFFE3C9B4);
-    const espressoDark = Color(0xFF120C08);
+    const splashAccent = Color(0xFF0891B2);
+    const slateDark = Color(0xFF0F2530);
 
     return Scaffold(
       backgroundColor: splashAccent,
@@ -99,17 +100,17 @@ class _SplashScreenState extends State<SplashScreen>
                         width: 76,
                         height: 76,
                         decoration: BoxDecoration(
-                          color: espressoDark,
+                          color: slateDark,
                           borderRadius: BorderRadius.circular(24),
                         ),
                         child: const Center(
                           child: Text(
-                            'N°',
+                            'Notice 101',
                             style: TextStyle(
                               fontFamily: 'PlusJakartaSans',
                               fontSize: 30,
                               fontWeight: FontWeight.w600,
-                              color: splashAccent,
+                              color: Colors.white,
                               letterSpacing: -1,
                             ),
                           ),
@@ -132,9 +133,9 @@ class _SplashScreenState extends State<SplashScreen>
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                           colors: <Color>[
-                            Color(0xFF9C7658),
-                            Color(0xFF4A3224),
-                            espressoDark,
+                            Color(0xFF0E7490),
+                            Color(0xFF0F2530),
+                            Color(0xFF091318),
                           ],
                         ),
                         boxShadow: <BoxShadow>[
@@ -155,13 +156,13 @@ class _SplashScreenState extends State<SplashScreen>
                               width: 76,
                               height: 76,
                               decoration: const BoxDecoration(
-                                color: splashAccent,
+                                color: Color(0xFFE6F6FA),
                                 shape: BoxShape.circle,
                               ),
                               child: const Icon(
-                                Icons.arrow_upward_rounded,
+                                CupertinoIcons.arrow_up,
                                 size: 30,
-                                color: espressoDark,
+                                color: slateDark,
                               ),
                             ),
                           ),

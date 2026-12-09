@@ -63,7 +63,7 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
   }
 }
 
-/// Luxury rounded corner tokens (28–36px on cards/sheets, full pill on buttons).
+/// Modern rounded corner tokens.
 @immutable
 class AppRadii extends ThemeExtension<AppRadii> {
   const AppRadii({
@@ -81,10 +81,10 @@ class AppRadii extends ThemeExtension<AppRadii> {
   final double pill;
 
   static const AppRadii standard = AppRadii(
-    sm: 14,
-    md: 22,
-    lg: 28,
-    xl: 36,
+    sm: 12,
+    md: 18,
+    lg: 24,
+    xl: 32,
     pill: 999,
   );
 
@@ -118,7 +118,7 @@ class AppRadii extends ThemeExtension<AppRadii> {
   }
 }
 
-/// Warm espresso, champagne, and cream semantic tokens for Notice 101.
+/// Semantic color tokens matching the Notice 101 cyan-teal & slate palette.
 @immutable
 class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
   const AppSemanticColors({
@@ -167,54 +167,52 @@ class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
   final Color categoryEvents;
   final Color categoryFees;
 
-  /// Light mode: warm cream bottom-sheet aesthetic (#FFFFFF -> #F6F1EB).
   static const AppSemanticColors light = AppSemanticColors(
     backdropTop: Color(0xFFFFFFFF),
-    backdropBottom: Color(0xFFF3ECE4),
-    backdropGlow: Color(0xFFD9C3AF),
-    tint: Color(0xFFECE5DC),
-    ink: Color(0xFF1B1512),
+    backdropBottom: Color(0xFFF5FAFC),
+    backdropGlow: Color(0xFF0891B2),
+    tint: Color(0xFFE6F6FA),
+    ink: Color(0xFF0F2530),
     alert: Color(0xFFE5484D),
     unreadSurface: Color(0xFFFFFFFF),
-    readSurface: Color(0xFFEDE6DE),
-    unreadBorder: Color(0x141B1512),
-    readBorder: Color(0x0D1B1512),
-    unreadAccent: Color(0xFF110E0C),
-    readInk: Color(0xFF7D736B),
-    skeletonBase: Color(0xFFE6DDD3),
-    skeletonHighlight: Color(0xFFF8F4EF),
-    snackbarBg: Color(0xFF140F0C),
-    snackbarFg: Color(0xFFF7F3EE),
-    categoryClasses: Color(0xFF6B4E3B),
-    categoryExams: Color(0xFFB4692B),
-    categoryGeneral: Color(0xFF5D534B),
-    categoryEvents: Color(0xFF7D5A4F),
-    categoryFees: Color(0xFF4F6B58),
+    readSurface: Color(0xFFF3F8FA),
+    unreadBorder: Color(0xFFB3E2EE),
+    readBorder: Color(0xFFDDE7EC),
+    unreadAccent: Color(0xFF0891B2),
+    readInk: Color(0xFF5A707C),
+    skeletonBase: Color(0xFFE1ECF0),
+    skeletonHighlight: Color(0xFFF4FAFC),
+    snackbarBg: Color(0xFF0F2530),
+    snackbarFg: Color(0xFFFFFFFF),
+    categoryClasses: Color(0xFF0891B2),
+    categoryExams: Color(0xFFD97706),
+    categoryGeneral: Color(0xFF475569),
+    categoryEvents: Color(0xFF7C3AED),
+    categoryFees: Color(0xFF059669),
   );
 
-  /// Dark mode: deep espresso glassmorphism (#120C08 -> #1E150F).
   static const AppSemanticColors dark = AppSemanticColors(
-    backdropTop: Color(0xFF120C08),
-    backdropBottom: Color(0xFF1E150F),
-    backdropGlow: Color(0xFF8C664A),
-    tint: Color(0x24FFFFFF),
-    ink: Color(0xFFF7F3EE),
-    alert: Color(0xFFFF7A7E),
-    unreadSurface: Color(0x268B7664),
-    readSurface: Color(0x12FFFFFF),
-    unreadBorder: Color(0x26FFFFFF),
-    readBorder: Color(0x14FFFFFF),
-    unreadAccent: Color(0xFFE3C9B4),
-    readInk: Color(0xFFA89A8E),
-    skeletonBase: Color(0xFF281C14),
-    skeletonHighlight: Color(0xFF3A2A1F),
-    snackbarBg: Color(0xFFF7F3EE),
-    snackbarFg: Color(0xFF140F0C),
-    categoryClasses: Color(0xFFE3C9B4),
-    categoryExams: Color(0xFFE8B07D),
-    categoryGeneral: Color(0xFFC2B5A9),
-    categoryEvents: Color(0xFFD9B2A8),
-    categoryFees: Color(0xFFA9C9B3),
+    backdropTop: Color(0xFF091318),
+    backdropBottom: Color(0xFF0F1F27),
+    backdropGlow: Color(0xFF0891B2),
+    tint: Color(0xFF103440),
+    ink: Color(0xFFEBF5F8),
+    alert: Color(0xFFFF6B6F),
+    unreadSurface: Color(0xFF132731),
+    readSurface: Color(0xFF0D1B22),
+    unreadBorder: Color(0xFF1B5B6E),
+    readBorder: Color(0xFF1B2E38),
+    unreadAccent: Color(0xFF38BDF8),
+    readInk: Color(0xFF90AAB7),
+    skeletonBase: Color(0xFF182C36),
+    skeletonHighlight: Color(0xFF233D4A),
+    snackbarBg: Color(0xFF1D3846),
+    snackbarFg: Color(0xFFF1F8FA),
+    categoryClasses: Color(0xFF38BDF8),
+    categoryExams: Color(0xFFFBBF24),
+    categoryGeneral: Color(0xFF94A3B8),
+    categoryEvents: Color(0xFFA78BFA),
+    categoryFees: Color(0xFF34D399),
   );
 
   @override

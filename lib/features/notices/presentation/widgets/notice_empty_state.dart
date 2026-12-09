@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:notice_101/core/theme/app_theme_extensions.dart';
 
@@ -38,9 +39,9 @@ class NoticeEmptyState extends StatelessWidget {
                 ),
                 child: Icon(
                   isAllCaughtUp
-                      ? Icons.done_all_rounded
-                      : Icons.campaign_rounded,
-                  size: 40,
+                      ? CupertinoIcons.checkmark_seal_fill
+                      : CupertinoIcons.bell_slash_fill,
+                  size: 38,
                   color: colorScheme.primary,
                 ),
               ),

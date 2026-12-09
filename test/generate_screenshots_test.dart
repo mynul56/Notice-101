@@ -39,6 +39,14 @@ void main() {
         ..addFont(Future<ByteData>.value(ByteData.sublistView(bytes)));
       await loader.load();
     }
+    final cupertinoBytes = await rootBundle.load(
+      'packages/cupertino_icons/assets/CupertinoIcons.ttf',
+    );
+    final cupertinoLoader =
+        FontLoader('packages/cupertino_icons/CupertinoIcons')
+          ..addFont(Future<ByteData>.value(cupertinoBytes));
+    await cupertinoLoader.load();
+
     final notoFile = File('assets/fonts/NotoSansBengali.ttf');
     if (notoFile.existsSync()) {
       final bytes = notoFile.readAsBytesSync();

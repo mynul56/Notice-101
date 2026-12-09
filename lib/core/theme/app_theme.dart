@@ -2,20 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:notice_101/core/theme/app_theme_extensions.dart';
 import 'package:notice_101/core/theme/app_typography.dart';
 
-/// Warm espresso & cream luxury [ThemeData] definitions for Notice 101.
+/// Light and dark [ThemeData] definitions using the #0891B2 cyan-teal palette.
 abstract final class AppTheme {
-  static const Color _lightPrimary = Color(0xFF110E0C);
-  static const Color _darkPrimary = Color(0xFFE3C9B4);
+  static const Color _seedPrimary = Color(0xFF0891B2);
 
   static ThemeData get light {
     const semantic = AppSemanticColors.light;
     final colorScheme =
         ColorScheme.fromSeed(
-          seedColor: const Color(0xFF6B4E3B),
+          seedColor: _seedPrimary,
           brightness: Brightness.light,
         ).copyWith(
-          primary: _lightPrimary,
-          onPrimary: const Color(0xFFF7F3EE),
+          primary: _seedPrimary,
+          onPrimary: Colors.white,
           primaryContainer: semantic.tint,
           onPrimaryContainer: semantic.ink,
           error: semantic.alert,
@@ -49,7 +48,7 @@ abstract final class AppTheme {
         contentTextStyle: textTheme.bodyMedium?.copyWith(
           color: semantic.snackbarFg,
         ),
-        actionTextColor: const Color(0xFFE3C9B4),
+        actionTextColor: const Color(0xFF38BDF8),
         behavior: SnackBarBehavior.floating,
         shape: const StadiumBorder(),
       ),
@@ -65,11 +64,11 @@ abstract final class AppTheme {
     const semantic = AppSemanticColors.dark;
     final colorScheme =
         ColorScheme.fromSeed(
-          seedColor: const Color(0xFF8C664A),
+          seedColor: _seedPrimary,
           brightness: Brightness.dark,
         ).copyWith(
-          primary: _darkPrimary,
-          onPrimary: const Color(0xFF140E0A),
+          primary: semantic.unreadAccent,
+          onPrimary: const Color(0xFF062029),
           primaryContainer: semantic.tint,
           onPrimaryContainer: semantic.ink,
           error: semantic.alert,
@@ -103,7 +102,7 @@ abstract final class AppTheme {
         contentTextStyle: textTheme.bodyMedium?.copyWith(
           color: semantic.snackbarFg,
         ),
-        actionTextColor: const Color(0xFF6B4E3B),
+        actionTextColor: semantic.unreadAccent,
         behavior: SnackBarBehavior.floating,
         shape: const StadiumBorder(),
       ),

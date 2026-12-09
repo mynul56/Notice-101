@@ -85,8 +85,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   @override
   Widget build(BuildContext context) {
     final spacing = context.spacing;
-    const bgDark = Color(0xFF120C08);
-    const accentPill = Color(0xFFE3C9B4);
+    const bgDark = Color(0xFF091318);
+    const accentPill = Color(0xFF38BDF8);
     const trackBg = Color(0x33FFFFFF);
 
     return Scaffold(

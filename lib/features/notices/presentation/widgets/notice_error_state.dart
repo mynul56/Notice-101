@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:notice_101/core/theme/app_theme_extensions.dart';
 import 'package:notice_101/features/notices/domain/failures/notice_failure.dart';
@@ -42,8 +43,8 @@ class NoticeErrorState extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
-                  Icons.warning_amber_rounded,
-                  size: 40,
+                  CupertinoIcons.exclamationmark_triangle_fill,
+                  size: 38,
                   color: colors.alert,
                 ),
               ),

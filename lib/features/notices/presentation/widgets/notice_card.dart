@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:notice_101/core/theme/app_theme_extensions.dart';
 import 'package:notice_101/core/utils/time_formatter.dart';
@@ -173,8 +174,8 @@ class NoticeCard extends StatelessWidget {
                                             )
                                           else
                                             Icon(
-                                              Icons
-                                                  .check_circle_outline_rounded,
+                                              CupertinoIcons
+                                                  .checkmark_circle_fill,
                                               size: 16,
                                               color: colors.readInk.withValues(
                                                 alpha: 0.7,
@@ -188,8 +189,8 @@ class NoticeCard extends StatelessWidget {
                                             ),
                                             curve: Curves.easeOutCubic,
                                             child: Icon(
-                                              Icons.keyboard_arrow_down_rounded,
-                                              size: 20,
+                                              CupertinoIcons.chevron_down,
+                                              size: 18,
                                               color: isUnread
                                                   ? colors.ink
                                                   : colors.readInk,
@@ -265,7 +266,8 @@ class NoticeCard extends StatelessWidget {
                                     SizedBox(height: spacing.sm),
                                     ActionChip(
                                       avatar: Icon(
-                                        Icons.open_in_new_rounded,
+                                        CupertinoIcons
+                                            .arrow_up_right_square_fill,
                                         size: 16,
                                         color: colorScheme.primary,
                                       ),
@@ -307,11 +309,11 @@ class NoticeCard extends StatelessWidget {
 
   IconData _categoryIcon(NoticeCategory category) {
     return switch (category) {
-      NoticeCategory.classes => Icons.menu_book_rounded,
-      NoticeCategory.exams => Icons.assignment_rounded,
-      NoticeCategory.general => Icons.campaign_rounded,
-      NoticeCategory.events => Icons.event_available_rounded,
-      NoticeCategory.fees => Icons.receipt_long_rounded,
+      NoticeCategory.classes => CupertinoIcons.book_fill,
+      NoticeCategory.exams => CupertinoIcons.doc_text_fill,
+      NoticeCategory.general => CupertinoIcons.bell_fill,
+      NoticeCategory.events => CupertinoIcons.calendar_today,
+      NoticeCategory.fees => CupertinoIcons.creditcard_fill,
     };
   }
 }
@@ -391,8 +393,8 @@ class _SwipeBackground extends StatelessWidget {
         children: [
           Icon(
             isUnread
-                ? Icons.mark_email_read_rounded
-                : Icons.mark_email_unread_rounded,
+                ? CupertinoIcons.envelope_open_fill
+                : CupertinoIcons.envelope_badge_fill,
             color: colorScheme.primary,
           ),
           SizedBox(width: spacing.xs),
